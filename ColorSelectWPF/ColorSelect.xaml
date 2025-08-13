@@ -1,0 +1,75 @@
+﻿<UserControl x:Class="ColorSelectWPF.ColorSelect"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ColorSelectWPF"
+             mc:Ignorable="d" 
+             >
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Column="0" Grid.Row="0">
+            <Canvas x:Name="HueCanvas" Height="200" Width="200"  
+            Background="White"/>
+        </Border>
+
+        <Border Grid.Column="1" Grid.Row="0">
+            <Canvas x:Name="BrilloCanvas" Width="20" Height="200"/>
+        </Border>
+                
+        <Border Grid.Column="2" Grid.Row="0" Background="Black">
+            <Slider x:Name="BrilloSlider" Orientation="Vertical" Padding="0" Margin="0" Value="50" Maximum="100" SmallChange="0"/>
+        </Border>
+        
+        <Border Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="1" Grid.RowSpan="2" Padding="5" Background="White" >
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <Border x:Name="ColorSelectedBorder" Background="Black" Grid.Column="0" Grid.Row="0" Grid.RowSpan="3" Grid.ColumnSpan="2" CornerRadius="5" Margin="5"/>
+                
+                <Label Content="Matiz:"  Grid.Column="2" Grid.Row="0" Margin="0" Padding="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                <TextBox x:Name="Value_Matiz" Text="255" Grid.Column="3" Grid.Row="0"/>
+                
+                <Label Content="Rojo:"  Grid.Column="4" Grid.Row="0" Margin="0" Padding="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                <TextBox x:Name="Value_Rojo" Text="255" Grid.Column="5" Grid.Row="0"/>
+
+                <Label Content="Sat:"  Grid.Column="2" Grid.Row="1" Margin="0" Padding="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                <TextBox x:Name="Value_Saturacion" Text="255" Grid.Column="3" Grid.Row="1"/>
+
+                <Label Content="Verde:"  Grid.Column="4" Grid.Row="1" Margin="0" Padding="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                <TextBox x:Name="Value_Verde" Text="255" Grid.Column="5" Grid.Row="1"/>
+
+                <Label Content="Lum:"  Grid.Column="2" Grid.Row="2" Margin="0" Padding="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                <TextBox x:Name="Value_Luminosidad" Text="255" Grid.Column="3" Grid.Row="2"/>
+
+                <Label Content="Azul:"  Grid.Column="4" Grid.Row="2" Margin="0" Padding="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                <TextBox x:Name="Value_Azul" Text="255" Grid.Column="5" Grid.Row="2"/>
+
+                <Label Grid.Column="2" Grid.Row="3" Content="Hex.:" HorizontalAlignment="Center"/>
+                <TextBox Grid.Column="3" Grid.Row="3" Height="20" Grid.ColumnSpan="3" x:Name="Value_Hex"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
